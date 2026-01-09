@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チー牛スロット</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">チー牛スロット</h1>
+
+        <div class="stats-board">
+            <div class="stat-box">
+                <span class="label">チー牛ポイント</span>
+                <span id="points" class="value">100</span>
+            </div>
+            <div class="stat-box debt">
+                <span class="label">借金回数</span>
+                <span id="debt" class="value">0</span>
+            </div>
+        </div>
+
+        <div class="slot-machine">
+            <div id="reel-1" class="reel-container"></div>
+            <div id="reel-2" class="reel-container"></div>
+            <div id="reel-3" class="reel-container"></div>
+        </div>
+
+        <div class="message-area">
+            <p id="message">スピンしてね！1回10ポイント</p>
+        </div>
+
+        <div class="controls">
+            <button id="spin-btn" class="btn primary">SPIN (10pt)</button>
+            <button id="borrow-btn" class="btn danger">借金する (10pt)</button>
+        </div>
+
+        <div class="payout-table">
+            <h3>配当表 (3つ揃い)</h3>
+            <ul>
+                <li>🤓 🤓 🤓 : 2000pt (0.1%)</li>
+                <li>☣️ ☣️ ☣️ : 500pt</li>
+                <li>💯 💯 💯 : 100pt</li>
+                <li>🐄 🐄 🐄 : 50pt</li>
+                <li>🎉 🎉 🎉 : 50pt</li>
+                <li>🖕 : 0pt</li>
+            </ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

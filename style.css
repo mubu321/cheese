@@ -1,0 +1,188 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #00ff00;
+    /* Hacker green */
+    --accent-color: #ffffff;
+    --debt-color: #ff0000;
+    --border-width: 4px;
+    --box-bg: #111;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Courier New", Courier, monospace;
+    /* Monospace for that raw/blocky feel */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 600px;
+    max-width: 95%;
+    border: var(--border-width) solid var(--text-color);
+    padding: 20px;
+    background-color: var(--box-bg);
+    box-shadow: 10px 10px 0px var(--accent-color);
+    /* Hard block shadow */
+}
+
+h1.title {
+    text-align: center;
+    border-bottom: var(--border-width) solid var(--text-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.stats-board {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    border: var(--border-width) solid var(--text-color);
+    padding: 10px;
+    text-align: center;
+    background-color: black;
+}
+
+.stat-box.debt {
+    border-color: var(--debt-color);
+    color: var(--debt-color);
+}
+
+.stat-box .label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    border-bottom: 2px solid currentColor;
+}
+
+.stat-box .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.slot-machine {
+    display: flex;
+    justify-content: space-between;
+    background-color: #222;
+    border: var(--border-width) solid var(--accent-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.reel-container {
+    flex: 1;
+    aspect-ratio: 1/1;
+    background-color: white;
+    border: var(--border-width) solid black;
+    overflow: hidden;
+    /* Vital for masking the strip */
+    position: relative;
+    /* Removed flex centering because we use absolute strip */
+}
+
+.reel-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* No height set, it will be determined by content */
+    display: flex;
+    flex-direction: column;
+    /* Transition will be set in JS or via class, but JS is easier for dynamic stops */
+    will-change: transform;
+}
+
+.reel-symbol {
+    width: 100%;
+    /* Height will be set dynamically via JS to match container, or we use aspect ratio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    box-sizing: border-box;
+    /* Ensure it takes full height of the viewport */
+    height: 100%;
+}
+
+.message-area {
+    text-align: center;
+    border: 2px solid var(--text-color);
+    margin-bottom: 20px;
+    padding: 10px;
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: var(--border-width) solid;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-transform: uppercase;
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none !important;
+}
+
+.btn.primary {
+    background-color: var(--text-color);
+    color: black;
+    border-color: var(--text-color);
+    box-shadow: 5px 5px 0px var(--accent-color);
+}
+
+.btn.primary:disabled {
+    background-color: #555;
+    border-color: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.btn.danger {
+    background-color: black;
+    color: var(--debt-color);
+    border-color: var(--debt-color);
+    box-shadow: 5px 5px 0px var(--debt-color);
+}
+
+.payout-table {
+    border-top: var(--border-width) dashed var(--text-color);
+    padding-top: 10px;
+    font-size: 0.8rem;
+}
+
+.payout-table ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+/* Removed old keyframes */
